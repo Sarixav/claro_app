@@ -1,6 +1,7 @@
 import { Tabs } from "expo-router";
 import React from "react";
 import { Image, Text, View } from "react-native";
+import { DoubleAppBar } from "../../src/components/ui/DoubleAppBar";
 
 const ACTIVE_ICON = "#21A99B";
 const INACTIVE_ICON = "#90D4CD";
@@ -45,14 +46,13 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerShown: false,
+        header: () => <DoubleAppBar />,
         tabBarStyle: {
           height: 105,
           paddingTop: 10,
           paddingBottom: 12,
           backgroundColor: BACKGROUND,
           borderTopWidth: 0,
-          
         },
         tabBarItemStyle: {
           paddingVertical: 2,
@@ -71,10 +71,12 @@ export default function TabLayout() {
           ),
           tabBarLabel: ({ focused }) => (
             <Text
+              numberOfLines={1}
+              ellipsizeMode="tail"
               style={{
                 fontSize: 10,
                 fontWeight: "500",
-                marginTop: 4,
+                marginTop: 2,
                 color: focused ? ACTIVE_TEXT : INACTIVE_TEXT,
               }}
             >
@@ -96,10 +98,12 @@ export default function TabLayout() {
           ),
           tabBarLabel: ({ focused }) => (
             <Text
+              numberOfLines={1}
+              ellipsizeMode="tail"
               style={{
                 fontSize: 10,
                 fontWeight: "500",
-                marginTop: 4,
+                marginTop: 2,
                 color: focused ? ACTIVE_TEXT : INACTIVE_TEXT,
               }}
             >
@@ -121,10 +125,12 @@ export default function TabLayout() {
           ),
           tabBarLabel: ({ focused }) => (
             <Text
+              numberOfLines={1}
+              ellipsizeMode="tail"
               style={{
                 fontSize: 10,
                 fontWeight: "500",
-                marginTop: 4,
+                marginTop: 2,
                 color: focused ? ACTIVE_TEXT : INACTIVE_TEXT,
               }}
             >
@@ -146,14 +152,16 @@ export default function TabLayout() {
           ),
           tabBarLabel: ({ focused }) => (
             <Text
+              numberOfLines={1}
+              ellipsizeMode="tail"
               style={{
                 fontSize: 10,
                 fontWeight: "500",
-                marginTop: 4,
+                marginTop: 2,
                 color: focused ? ACTIVE_TEXT : INACTIVE_TEXT,
               }}
             >
-              Configuración
+              Ajustes
             </Text>
           ),
         }}
@@ -170,19 +178,19 @@ export default function TabLayout() {
             />
           ),
           tabBarLabel: ({ focused }) => (
-  <Text
-    numberOfLines={1}
-    ellipsizeMode="tail"
-    style={{
-      fontSize: 10,
-      fontWeight: "500",
-      marginTop: 2,
-      color: focused ? ACTIVE_TEXT : INACTIVE_TEXT,
-    }}
-  >
-    Ajustes
-  </Text>
-),
+            <Text
+              numberOfLines={1}
+              ellipsizeMode="tail"
+              style={{
+                fontSize: 10,
+                fontWeight: "500",
+                marginTop: 2,
+                color: focused ? ACTIVE_TEXT : INACTIVE_TEXT,
+              }}
+            >
+              Perfil
+            </Text>
+          ),
         }}
       />
     </Tabs>

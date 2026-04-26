@@ -1,25 +1,42 @@
-import { Text, View } from "react-native";
+import React, { useState } from "react";
+import { ScrollView, View } from "react-native";
+import { MoneyTabsSection } from "../../src/components/ui/money/MoneyTabsSection";
+import { MoneySummaryCard } from "../../src/components/ui/MoneySummaryCard";
+import { AddExpenseSheet } from "../../src/components/ui/sheets/AddExpenseSheet";
+import { COLORS } from "../../src/theme/colors";
+import { SPACING } from "../../src/theme/spacing";
 
 export default function MoneyScreen() {
+  const [isAddExpenseSheetOpen, setIsAddExpenseSheetOpen] = useState(false);
+
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "#FAFAF8",
-      }}
-    >
-      
-      <Text style={{ fontSize: 24, color: "#21A99B", fontWeight: "600" }}>
-        Dinero
-      </Text>
+    <>
+      <ScrollView
+        style={{ flex: 1, backgroundColor: COLORS.background }}
+        contentContainerStyle={{
+          paddingHorizontal: SPACING.md,
+          paddingTop: SPACING.md,
+          paddingBottom: SPACING.xl,
+        }}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={{ marginBottom: SPACING.lg }}>
+          <MoneySummaryCard
+            availableAmount="1.250€"
+            dailyLimit="40€"
+            spentThisMonth="214€"
+            totalMoney="5.695€"
+            onFabPress={() => setIsAddExpenseSheetOpen(true)}
+          />
+        </View>
 
-      <Text style={{ marginTop: 10, fontSize: 16, color: "#444" }}>
-        Aquí irá tu resumen financiero
-      </Text>
+        <MoneyTabsSection />
+      </ScrollView>
 
-       
-    </View>
+      <AddExpenseSheet
+        visible={isAddExpenseSheetOpen}
+        onClose={() => setIsAddExpenseSheetOpen(false)}
+      />
+    </>
   );
 }

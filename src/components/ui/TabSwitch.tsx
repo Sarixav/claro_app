@@ -1,6 +1,5 @@
 import { Pressable, Text, View } from "react-native";
 import { COLORS } from "../../theme/colors";
-import { RADIUS } from "../../theme/radius";
 import { SPACING } from "../../theme/spacing";
 
 type TabSwitchProps = {
@@ -9,19 +8,24 @@ type TabSwitchProps = {
   onChange?: (tab: string) => void;
 };
 
-export function TabSwitch({ tabs, activeTab, onChange }: TabSwitchProps) {
+export function TabSwitch({
+  tabs,
+  activeTab,
+  onChange,
+}: TabSwitchProps) {
   return (
     <View
       style={{
         flexDirection: "row",
+        alignItems: "center",
         backgroundColor: COLORS.surface,
-        borderRadius: RADIUS.md,
+        borderRadius:  999,
         padding: 4,
         marginBottom: SPACING.md,
       }}
     >
       {tabs.map((tab) => {
-        const active = tab === activeTab;
+        const isActive = tab === activeTab;
 
         return (
           <Pressable
@@ -29,17 +33,21 @@ export function TabSwitch({ tabs, activeTab, onChange }: TabSwitchProps) {
             onPress={() => onChange?.(tab)}
             style={{
               flex: 1,
+              minHeight: 40,
               paddingVertical: 10,
-              borderRadius: RADIUS.md,
-              backgroundColor: active ? "#E8F7F5" : "transparent",
+              paddingHorizontal: 8,
+              borderRadius:  999,
+              backgroundColor: isActive ? "#E8F7F5" : "transparent",
               alignItems: "center",
+              justifyContent: "center",
             }}
           >
             <Text
+              numberOfLines={1}
               style={{
-                fontSize: 14,
-                fontWeight: active ? "600" : "400",
-                color: active ? COLORS.primary : COLORS.textSecondary,
+                fontSize: 13,
+                fontWeight: isActive ? "600" : "500",
+                color: isActive ? COLORS.primary : COLORS.textSecondary,
               }}
             >
               {tab}

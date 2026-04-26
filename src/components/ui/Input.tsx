@@ -1,49 +1,68 @@
+import { useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { COLORS } from "../../theme/colors";
-import { RADIUS } from "../../theme/radius";
 import { SPACING } from "../../theme/spacing";
 
 type InputProps = {
-  label?: string;
+  label: string;
+  value: string;
+  onChangeText: (text: string) => void;
   placeholder?: string;
-  value?: string;
-  onChangeText?: (text: string) => void;
 };
 
 export function Input({
   label,
-  placeholder,
   value,
   onChangeText,
+  placeholder,
 }: InputProps) {
-  return (
-    <View style={{ marginBottom: SPACING.md }}>
-      {label ? (
-        <Text
-          style={{
-            marginBottom: 6,
-            fontSize: 13,
-            color: COLORS.textSecondary,
-          }}
-        >
-          {label}
-        </Text>
-      ) : null}
+  const [focused, setFocused] = useState(false);
 
+  return (
+    <View
+      style={{
+        backgroundColor: "#FFFFFF",
+        paddingHorizontal: SPACING.md,
+        paddingTop: SPACING.md,
+        paddingBottom: 8,
+        borderRadius: 16,
+        marginBottom: SPACING.md,
+      }}
+    >
+      {/* LABEL */}
+      <Text
+        style={{
+          fontSize: 14,
+          color: COLORS.primary,
+          marginBottom: 6,
+          fontWeight: "500",
+        }}
+      >
+        {label}
+      </Text>
+
+      {/* INPUT */}
       <TextInput
-        placeholder={placeholder}
-        placeholderTextColor={COLORS.textSecondary}
         value={value}
         onChangeText={onChangeText}
+        placeholder={placeholder}
+        placeholderTextColor="#A0A0A0"
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         style={{
-          backgroundColor: COLORS.surface,
-          borderWidth: 1,
-          borderColor: COLORS.border,
-          borderRadius: RADIUS.md,
-          paddingHorizontal: SPACING.md,
-          paddingVertical: 14,
-          fontSize: 15,
+          fontSize: 16,
           color: COLORS.textPrimary,
+          paddingVertical: 4,
+        }}
+      />
+
+      {/* LINEA INFERIOR */}
+      <View
+        style={{
+          height: 2,
+          marginTop: 8,
+          backgroundColor: focused ? COLORS.primary : "#E0E0E0",
+          borderRadius: 2,
         }}
       />
     </View>
