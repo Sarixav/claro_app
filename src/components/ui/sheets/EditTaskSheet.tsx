@@ -1,23 +1,36 @@
-import React, { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { createClient } from "@supabase/supabase-js";
+import React, { useEffect, useState } from "react";
+import { Alert, Pressable, Text, View } from "react-native";
 import { COLORS } from "../../../theme/colors";
 import { SPACING } from "../../../theme/spacing";
 import { Button } from "../Button";
 import { Input } from "../Input";
 import { BottomSheet } from "./BottomSheet";
 
+const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
+const supabaseKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
+
+const supabase = createClient(supabaseUrl, supabaseKey);
+
+type Task = {
+  id: string;
+  title: string;
+  completed: boolean;
+  task_date: string | null;
+  task_time: string | null;
+  duration: number | null;
+  note: string | null;
+  is_important: boolean;
+};
+
 type EditTaskSheetProps = {
   visible: boolean;
   onClose: () => void;
+  task: Task | null;
+  onRefresh: () => void;
 };
 
-function SmallInput({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) {
+function SmallInput({ label, value }: { label: string; value: string }) {
   return (
     <View style={{ flex: 1 }}>
       <Text
@@ -38,7 +51,7 @@ function SmallInput({
           marginBottom: 8,
         }}
       >
-        {value}
+        {value || "-"}
       </Text>
 
       <View
@@ -55,12 +68,103 @@ function SmallInput({
 export function EditTaskSheet({
   visible,
   onClose,
+  task,
+  onRefresh,
 }: EditTaskSheetProps) {
-  const [taskName, setTaskName] = useState("Reunión");
-  const [note, setNote] = useState(
-    "Reunión con el departamento de ventas"
-  );
+  const [taskName, setTaskName] = useState("");
+  const [note, setNote] = useState("");
   const [isEssential, setIsEssential] = useState(false);
+
+  useEffect(() => {
+    if (task) {
+      setTaskName(task.title);
+      setNote(task.note || "");
+      setIsEssential(task.is_important);
+    }
+  }, [task]);
+
+  const formatDateForUser = (date: string | null) => {
+    if (!date) return "-";
+
+    const [year, month, day] = date.split("-");
+    return `${day} / ${month} / ${year}`;
+  };
+
+  const formatDurationForUser = (minutes: number | null) => {
+    if (!minutes) return "-";
+
+    if (minutes < 60) return `${minutes} min`;
+
+    const hours = Math.floor(minutes / 60);
+    const restMinutes = minutes % 60;
+
+    if (restMinutes === 0) return `${hours}h`;
+
+    return `${hours}h ${restMinutes}min`;
+  };
+
+  const handleSave = async () => {
+    if (!task) return;
+
+    if (!taskName.trim()) {
+      console.log("Falta el nombre de la tarea");
+      return;
+    }
+
+    const { error } = await supabase
+      .from("tasks")
+      .update({
+        title: taskName.trim(),
+        note: note.trim() || null,
+        is_important: isEssential,
+      })
+      .eq("id", task.id);
+
+    if (error) {
+      console.log("❌ ERROR ACTUALIZANDO TAREA:", error.message);
+      return;
+    }
+
+    console.log("✅ TAREA ACTUALIZADA");
+
+    onRefresh();
+    onClose();
+  };
+
+  const handleDelete = () => {
+    if (!task) return;
+
+    Alert.alert(
+      "Eliminar tarea",
+      "¿Seguro que quieres eliminar esta tarea?",
+      [
+        {
+          text: "Cancelar",
+          style: "cancel",
+        },
+        {
+          text: "Eliminar",
+          style: "destructive",
+          onPress: async () => {
+            const { error } = await supabase
+              .from("tasks")
+              .delete()
+              .eq("id", task.id);
+
+            if (error) {
+              console.log("❌ ERROR ELIMINANDO TAREA:", error.message);
+              return;
+            }
+
+            console.log("🗑️ TAREA ELIMINADA");
+
+            onRefresh();
+            onClose();
+          },
+        },
+      ]
+    );
+  };
 
   return (
     <BottomSheet visible={visible} onClose={onClose}>
@@ -90,9 +194,12 @@ export function EditTaskSheet({
           marginBottom: SPACING.md,
         }}
       >
-        <SmallInput label="Fecha" value="07 / 04 / 2026" />
-        <SmallInput label="Hora" value="9:00" />
-        <SmallInput label="Duración" value="1h" />
+        <SmallInput label="Fecha" value={formatDateForUser(task?.task_date || null)} />
+        <SmallInput label="Hora" value={task?.task_time || "-"} />
+        <SmallInput
+          label="Duración"
+          value={formatDurationForUser(task?.duration || null)}
+        />
       </View>
 
       <Input
@@ -143,10 +250,10 @@ export function EditTaskSheet({
         </Pressable>
       </View>
 
-      <Button label="Guardar" onPress={() => {}} />
+      <Button label="Guardar" onPress={handleSave} />
 
       <Pressable
-        onPress={() => {}}
+        onPress={handleDelete}
         style={{ marginTop: SPACING.md, alignItems: "center" }}
       >
         <Text

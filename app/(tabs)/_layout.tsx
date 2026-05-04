@@ -1,13 +1,13 @@
 import { Tabs } from "expo-router";
 import React from "react";
 import { Image, Text, View } from "react-native";
+import "react-native-url-polyfill/auto";
 import { DoubleAppBar } from "../../src/components/ui/DoubleAppBar";
-
 const ACTIVE_ICON = "#21A99B";
 const INACTIVE_ICON = "#90D4CD";
 const ACTIVE_TEXT = "#3F3F46";
 const INACTIVE_TEXT = "#8C8C94";
-const BACKGROUND = "#F7F7F5";
+const BACKGROUND = "#f7fcfb";
 
 function TabIcon({
   icon,

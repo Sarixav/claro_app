@@ -1,6 +1,14 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
-const supabaseKey = process.env.EXPO_PUBLIC_SUPABASE_KEY!;
+const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
+const supabaseKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+
+console.log("SUPABASE URL:", supabaseUrl);
+console.log("SUPABASE KEY existe:", !!supabaseKey);
+console.log("SUPABASE KEY empieza por:", supabaseKey?.slice(0, 10));
+
+if (!supabaseUrl || !supabaseKey) {
+  throw new Error("Faltan variables de entorno de Supabase");
+}
 
 export const supabase = createClient(supabaseUrl, supabaseKey);

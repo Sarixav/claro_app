@@ -25,7 +25,7 @@ export function BottomSheet({
       <View style={styles.overlay}>
         <Pressable style={styles.backdrop} onPress={onClose} />
 
-        <View style={styles.sheet}>
+        <View style={styles.sheet} pointerEvents="auto">
           <View style={styles.handle} />
           {children}
         </View>
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0,0,0,0.18)",
   },
   backdrop: {
-    flex: 1,
+    ...StyleSheet.absoluteFillObject,
   },
   sheet: {
     backgroundColor: COLORS.background,
@@ -50,6 +50,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.md,
     paddingTop: SPACING.sm,
     paddingBottom: SPACING.xl,
+    zIndex: 10,
   },
   handle: {
     width: 36,

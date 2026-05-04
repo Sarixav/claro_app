@@ -6,7 +6,9 @@ import { FloatingButton } from "./FloatingButton";
 type MoneySummaryCardProps = {
   availableAmount: string;
   dailyLimit: string;
+  daysUntilPayday: string;
   spentThisMonth: string;
+  earnedThisMonth: string;
   totalMoney: string;
   onFabPress?: () => void;
 };
@@ -14,120 +16,133 @@ type MoneySummaryCardProps = {
 export function MoneySummaryCard({
   availableAmount,
   dailyLimit,
+  daysUntilPayday,
   spentThisMonth,
+  earnedThisMonth,
   totalMoney,
   onFabPress,
 }: MoneySummaryCardProps) {
   return (
-    <ImageBackground
-      source={require("../../../assets/images/feather-bg.png")}
-      imageStyle={{ borderRadius: RADIUS.xl }}
-      style={{
-        borderRadius: RADIUS.xl,
-        overflow: "visible",
-        marginBottom: 52,
-      }}
-    >
-      <View
+    <View style={{ marginBottom: 58, position: "relative" }}>
+      <ImageBackground
+        source={require("../../../assets/images/feather-bg.png")}
+        imageStyle={{ borderRadius: RADIUS.xl }}
         style={{
-          padding: 28,
-          backgroundColor: "rgba(255,255,255,0.18)",
           borderRadius: RADIUS.xl,
+          overflow: "hidden",
         }}
       >
-        <Text
+        <View
           style={{
-            fontSize: 16,
-            fontWeight: "600",
-            color: COLORS.textPrimary,
-            marginBottom: 18,
+            padding: 24,
+            paddingBottom: 34,
+            backgroundColor: "rgba(255,255,255,0.22)",
+            borderRadius: RADIUS.xl,
           }}
         >
-          Total disponible este mes
-        </Text>
-
-        <Text
-          style={{
-            fontSize: 32,
-            fontWeight: "700",
-            color: COLORS.textPrimary,
-            marginBottom: 28,
-          }}
-        >
-          {availableAmount}
-        </Text>
-
-        <View style={{ gap: 14 }}>
-          <View
+          <Text
             style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
+              fontSize: 15,
+              fontWeight: "600",
+              color: COLORS.textPrimary,
+              marginBottom: 8,
             }}
           >
-            <Text style={{ fontSize: 16, color: COLORS.textPrimary }}>
-              Gasto diario máx
-            </Text>
-            <Text
-              style={{
-                fontSize: 16,
-                color: COLORS.textPrimary,
-                fontWeight: "600",
-              }}
-            >
-              {dailyLimit}
-            </Text>
-          </View>
+            Dinero disponible para usar
+          </Text>
 
-          <View
+          <Text
             style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
+              fontSize: 34,
+              fontWeight: "800",
+              color: COLORS.textPrimary,
+              marginBottom: 8,
+              letterSpacing: -0.5,
             }}
           >
-            <Text style={{ fontSize: 16, color: COLORS.textPrimary }}>
-              Gastado este mes
-            </Text>
-            <Text
-              style={{
-                fontSize: 16,
-                color: COLORS.textPrimary,
-                fontWeight: "600",
-              }}
-            >
-              {spentThisMonth}
-            </Text>
-          </View>
+            {availableAmount}
+          </Text>
+
+          <Text
+            style={{
+              fontSize: 13,
+              color: COLORS.textSecondary,
+              lineHeight: 18,
+              marginBottom: 22,
+            }}
+          >
+            Después de apartar gastos, ahorros e imprevistos.
+          </Text>
 
           <View
             style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              marginTop: 6,
+              backgroundColor: "rgba(255,255,255,0.58)",
+              borderRadius: 18,
+              padding: 14,
+              gap: 12,
             }}
           >
-            <Text
+            <Row label="Puedes gastar al día" value={dailyLimit} strong />
+            <Row label="Hasta tu próximo cobro" value={daysUntilPayday} />
+            <Row label="Has ganado este mes" value={earnedThisMonth} />
+            <Row label="Ya tienes apartado/gastado" value={spentThisMonth} />
+
+            <View
               style={{
-                fontSize: 16,
-                color: COLORS.textPrimary,
-                fontWeight: "600",
+                height: 1,
+                backgroundColor: "rgba(0,0,0,0.08)",
+                marginVertical: 2,
               }}
-            >
-              Dinero total
-            </Text>
-            <Text
-              style={{
-                fontSize: 16,
-                color: COLORS.textPrimary,
-                fontWeight: "700",
-              }}
-            >
-              {totalMoney}
-            </Text>
+            />
+
+            <Row label="Dinero total que tienes" value={totalMoney} strong />
           </View>
         </View>
-      </View>
+      </ImageBackground>
 
-      <FloatingButton onPress={onFabPress} />
-    </ImageBackground>
+      <FloatingButton onPress={onFabPress} bottom={-29} />
+    </View>
+  );
+}
+
+function Row({
+  label,
+  value,
+  strong = false,
+}: {
+  label: string;
+  value: string;
+  strong?: boolean;
+}) {
+  return (
+    <View
+      style={{
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        gap: 16,
+      }}
+    >
+      <Text
+        style={{
+          flex: 1,
+          fontSize: 14,
+          color: COLORS.textPrimary,
+          fontWeight: strong ? "700" : "500",
+        }}
+      >
+        {label}
+      </Text>
+
+      <Text
+        style={{
+          fontSize: 14,
+          color: COLORS.textPrimary,
+          fontWeight: strong ? "800" : "600",
+        }}
+      >
+        {value}
+      </Text>
+    </View>
   );
 }

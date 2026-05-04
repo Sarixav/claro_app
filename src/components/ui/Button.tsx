@@ -20,8 +20,11 @@ export function Button({
 
   return (
     <Pressable
-      onPress={onPress}
-      style={{
+      onPress={() => {
+        console.log("BOTÓN PULSADO"); // 👈 IMPORTANTE para comprobar
+        onPress?.(); // 👈 esto asegura que se ejecuta
+      }}
+      style={({ pressed }) => ({
         backgroundColor: isPrimary ? COLORS.primary : COLORS.surface,
         borderWidth: isPrimary ? 0 : 1,
         borderColor: COLORS.border,
@@ -31,7 +34,8 @@ export function Button({
         alignItems: "center",
         justifyContent: "center",
         width: fullWidth ? "100%" : "auto",
-      }}
+        opacity: pressed ? 0.8 : 1, // 👈 feedback visual
+      })}
     >
       <Text
         style={{

@@ -7,7 +7,8 @@ type FixedExpenseItemProps = {
   category: string;
   amount: string;
   checked?: boolean;
-  onPress?: () => void;
+  onPress?: () => void;       // editar
+  onToggle?: () => void;      // marcar pagado
 };
 
 export function FixedExpenseItem({
@@ -16,6 +17,7 @@ export function FixedExpenseItem({
   amount,
   checked = false,
   onPress,
+  onToggle,
 }: FixedExpenseItemProps) {
   return (
     <Pressable
@@ -32,7 +34,10 @@ export function FixedExpenseItem({
       }}
     >
       <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
-        <View
+        
+        {/* 🔘 CHECKBOX CLICKABLE */}
+        <Pressable
+          onPress={onToggle}
           style={{
             width: 24,
             height: 24,
@@ -55,7 +60,7 @@ export function FixedExpenseItem({
               ✓
             </Text>
           )}
-        </View>
+        </Pressable>
 
         <View style={{ flex: 1 }}>
           <Text

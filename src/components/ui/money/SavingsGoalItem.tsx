@@ -1,4 +1,4 @@
-import { Image, Pressable, Text, View } from "react-native";
+import { Image, ImageSourcePropType, Pressable, Text, View } from "react-native";
 import { COLORS } from "../../../theme/colors";
 import { RADIUS } from "../../../theme/radius";
 import { SPACING } from "../../../theme/spacing";
@@ -8,9 +8,11 @@ type SavingsGoalItemProps = {
   savedAmount: string;
   targetAmount: string;
   progress: number;
-  image: any;
+  image?: ImageSourcePropType;
   onPress?: () => void;
 };
+
+const fallbackImage = require("../../../../assets/images/feather-bg.png");
 
 export function SavingsGoalItem({
   title,
@@ -20,6 +22,8 @@ export function SavingsGoalItem({
   image,
   onPress,
 }: SavingsGoalItemProps) {
+  console.log("🖼️ IMAGEN ITEM:", title, image);
+
   return (
     <Pressable
       onPress={onPress}
@@ -34,14 +38,21 @@ export function SavingsGoalItem({
       }}
     >
       <Image
-        source={image}
+        source={image ?? fallbackImage}
         style={{
           width: 64,
           height: 64,
           borderRadius: 16,
           marginRight: SPACING.md,
+          backgroundColor: "#E8F7F5",
         }}
         resizeMode="cover"
+        onError={(error) => {
+          console.log("❌ ERROR CARGANDO IMAGEN:", title, error.nativeEvent);
+        }}
+        onLoad={() => {
+          console.log("✅ IMAGEN CARGADA:", title);
+        }}
       />
 
       <View style={{ flex: 1 }}>
@@ -75,23 +86,12 @@ export function SavingsGoalItem({
           />
         </View>
 
-        <Text
-          style={{
-            fontSize: 14,
-            color: COLORS.textSecondary,
-          }}
-        >
+        <Text style={{ fontSize: 14, color: COLORS.textSecondary }}>
           {savedAmount} / {targetAmount}
         </Text>
       </View>
 
-      <Text
-        style={{
-          fontSize: 18,
-          color: COLORS.textSecondary,
-          marginLeft: 12,
-        }}
-      >
+      <Text style={{ fontSize: 18, color: COLORS.textSecondary, marginLeft: 12 }}>
         ›
       </Text>
     </Pressable>

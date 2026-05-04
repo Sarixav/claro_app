@@ -8,7 +8,9 @@ type TaskItemProps = {
   timeRange: string;
   duration: string;
   checked?: boolean;
+  showCheck?: boolean;
   onPress?: () => void;
+  onToggle?: () => void;
 };
 
 export function TaskItem({
@@ -17,7 +19,9 @@ export function TaskItem({
   timeRange,
   duration,
   checked = false,
+  showCheck = true,
   onPress,
+  onToggle,
 }: TaskItemProps) {
   return (
     <Pressable
@@ -34,38 +38,45 @@ export function TaskItem({
       }}
     >
       <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
-        <View
-          style={{
-            width: 24,
-            height: 24,
-            borderRadius: 6,
-            backgroundColor: checked ? COLORS.primary : "#E8F7F5",
-            alignItems: "center",
-            justifyContent: "center",
-            marginRight: SPACING.md,
-          }}
-        >
-          {checked && (
-            <Text
-              style={{
-                color: "#FFFFFF",
-                fontSize: 14,
-                fontWeight: "700",
-                lineHeight: 16,
-              }}
-            >
-              ✓
-            </Text>
-          )}
-        </View>
+        {showCheck && (
+          <Pressable
+            onPress={(event) => {
+              event.stopPropagation();
+              onToggle?.();
+            }}
+            style={{
+              width: 24,
+              height: 24,
+              borderRadius: 6,
+              backgroundColor: checked ? COLORS.primary : "#E8F7F5",
+              alignItems: "center",
+              justifyContent: "center",
+              marginRight: SPACING.md,
+            }}
+          >
+            {checked && (
+              <Text
+                style={{
+                  color: "#FFFFFF",
+                  fontSize: 14,
+                  fontWeight: "700",
+                  lineHeight: 16,
+                }}
+              >
+                ✓
+              </Text>
+            )}
+          </Pressable>
+        )}
 
         <View style={{ flex: 1 }}>
           <Text
             style={{
               fontSize: 16,
               fontWeight: "600",
-              color: COLORS.textPrimary,
+              color: checked ? "#999999" : COLORS.textPrimary,
               marginBottom: 2,
+              textDecorationLine: checked ? "line-through" : "none",
             }}
           >
             {title}
@@ -75,6 +86,7 @@ export function TaskItem({
             style={{
               fontSize: 12,
               color: COLORS.textSecondary,
+              textDecorationLine: checked ? "line-through" : "none",
             }}
           >
             {category} • {timeRange}
@@ -93,8 +105,9 @@ export function TaskItem({
           style={{
             fontSize: 16,
             fontWeight: "600",
-            color: COLORS.textPrimary,
+            color: checked ? "#999999" : COLORS.textPrimary,
             marginRight: 12,
+            textDecorationLine: checked ? "line-through" : "none",
           }}
         >
           {duration}
